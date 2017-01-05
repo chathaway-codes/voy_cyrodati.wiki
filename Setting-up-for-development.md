@@ -59,6 +59,18 @@ Or any other shell of your choice.
 I would suggest putty; it is easy to use.
 When you run ``vagrant ssh``, it will output instructions about how to connect using an external program.
 
+### Using Putty
+
+Make sure you have both Putty and PuttyGen installed from http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html.
+First, make a note of where ``vagrant up`` stores the SSH key; e.i. ``Private key: C:/Users/Charles/.vagrant/machines/default/virtualbox/private_key``
+Launch PuTTygen and click Conversions->Import Key, navigate to that file, select it, and click open.
+Lastly, click 'Save private key' in the main window, and save it somewhere convenient.
+
+In putty, fill in the information supplied by Vagrant, then on the left hand side go to Connection->SSH->Auth (click Auth).
+There is a text box with the word 'Browse' next to it; locate the key you saved above.
+If you click open, it should now open.
+However, if you go   back 'Session' on the left side, type something into 'Saved Sessions', and click 'Save', you can easily reopen this box without going through all these steps.
+
 ## Connect and launch Django
 
 This last step will be repeated often, so make sure you know what each step does.
