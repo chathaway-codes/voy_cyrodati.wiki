@@ -71,3 +71,31 @@ ubuntu@ubuntu-xenial:/vagrant$ python manage.py runserver 0.0.0.0:8000 # Runs th
 
 You should now be able to view the Voy Cyrodati homepage at http://127.0.0.1:8000/.
 Congrats!
+
+When you are done, hit Ctrl+C to exit.
+
+## Actually developing
+
+Now that you have the source code, and we know it works, let's break it.
+Development follows something called "Gitflow", which is a pattern that describes how we organize projects so that other people can easily use it.
+Without going into the details, before you do any development you should switch to the "develop" branch in Git; please take a look at Git documentation when you have time (https://git-scm.com/doc).
+For now, just run these commands:
+
+```
+git fetch
+git checkout -b develop
+```
+
+And then in the VM, make sure to refresh things
+
+```
+ubuntu@ubuntu-xenial:~$ cd /vagrant/
+ubuntu@ubuntu-xenial:/vagrant$ . ./activate.sh # installs latest packages; take a look at this script
+ubuntu@ubuntu-xenial:/vagrant$ python manage.py test # Runs all tests
+ubuntu@ubuntu-xenial:/vagrant$ python manage.py migrate # Migrates the database
+```
+
+Good to go! Open the code in your favorite editor, and go at it.
+For editors, I recommend Atom (https://atom.io/).
+
+Happy coding!
