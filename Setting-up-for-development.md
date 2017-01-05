@@ -31,9 +31,6 @@ This article assumes you are using the official Git client.
 If you select this option, you can skip the step "Install an SSH client".
 This is highly recommended.
 
-If you just installed Git, make sure to ``git config --global core.autocrlf false`` to prevent issues with line-endings.
-Don't worry too much about what that means, unless it becomes a problem
-
 Get the code:
 ```
 git clone https://github.com/chuck211991/voy_cyrodati.git
