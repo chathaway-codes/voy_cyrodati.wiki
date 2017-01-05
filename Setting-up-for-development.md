@@ -53,7 +53,6 @@ To use SSH, you need a SSH client.
 You can use:
 
 * Putty (http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)
-* TerraTERM (https://ttssh2.osdn.jp/index.html.en)
 
 Or any other shell of your choice.
 I would suggest putty; it is easy to use.
