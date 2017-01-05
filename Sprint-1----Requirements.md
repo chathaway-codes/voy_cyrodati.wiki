@@ -1,7 +1,7 @@
 Sprint 1 should last ~2 weeks, from January 6th-January 20th. 
 During this time the below features should be implemented, server setup, and first version deployed.
 
-== Functional Requirements
+# Functional Requirements
 
 1. User Profiles
  1. Authentication
@@ -25,7 +25,7 @@ During this time the below features should be implemented, server setup, and fir
  2. Server information; the server information page will contain links to other services, such as Discord
 
 
-== Non-functional Requirements
+# Non-functional Requirements
 
 1. Security
  1. Passwords must be hashed and salted
