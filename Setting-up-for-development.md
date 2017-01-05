@@ -21,6 +21,27 @@ Terminate the vagrant session by running:
 
 These steps, and more, are described in detail in the Vagrant documentation (https://www.vagrantup.com/docs/getting-started/).
 
+## Get the source code
+
+The source code is available on Github, and is attached to this wiki.
+Clone it to your machine using a Git tool, either the Github app (https://desktop.github.com/) or the official Git client (https://git-scm.com/downloads).
+This article assumes you are using the official Git client.
+
+** Note, if you install git Git client, you have the option to "Use Git and optional Unix tools from the Windows Command Prompt".
+If you select this option, you can skip the step "Install an SSH client".
+This is highly recommended.
+
+Get the code:
+```
+git clone https://github.com/chuck211991/voy_cyrodati.git
+```
+
+Once the code is downloaded, launch vagrant by running:
+```
+cd voy_cyrodati
+vagrant up
+```
+
 ## Install a SSH client
 
 When doing development, the servers will be running inside Vagrant, which is running a Linux Virtual Machine.
@@ -33,17 +54,20 @@ You can use:
 
 Or any other shell of your choice.
 I would suggest putty; it is easy to use.
+When you run ``vagrant ssh``, it will output instructions about how to connect using an external program.
 
-## Get the source code
+## Connect and launch Django
 
-The source code is available on Github, and is attached to this wiki.
-Clone it to your machine using a Git tool, either the Github app (https://desktop.github.com/) or the official Git client (https://git-scm.com/downloads).
-This article assumes you are using the official Git client.
-
-Get the code:
-```
-git clone https://github.com/chuck211991/voy_cyrodati.git
-```
-
+This last step will be repeated often, so make sure you know what each step does.
+We will ssh into the box, go to the directory that contains our source code, run a script which makes sure dependencies are up to date, run the test suite, migrate the database, and then launch the server.
 
 ```
+ubuntu@ubuntu-xenial:~$ cd /vagrant/
+ubuntu@ubuntu-xenial:/vagrant$ . ./activate.sh # installs latest packages; take a look at this script
+ubuntu@ubuntu-xenial:/vagrant$ python manage.py test # Runs all tests
+ubuntu@ubuntu-xenial:/vagrant$ python manage.py migrate # Migrates the database
+ubuntu@ubuntu-xenial:/vagrant$ python manage.py runserver 0.0.0.0:8000 # Runs the development server
+```
+
+You should now be able to view the Voy Cyrodati homepage at http://127.0.0.1:8000/.
+Congrats!
